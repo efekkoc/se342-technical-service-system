@@ -170,7 +170,7 @@
       color: var(--accent);
     }
     .diagram-thumb {
-      max-height: 170px;
+      height: 350px;
       width: 100%;
       object-fit: contain;
       border: 1px solid var(--border);
@@ -178,11 +178,17 @@
       background: #fff;
       padding: 4px;
     }
-    .diagram-pair {
+    .diagram-trio {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .diagram-card {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
     }
     body.present-mode .deck {
       max-width: 100%;
@@ -196,6 +202,10 @@
     body.present-mode .slide.active {
       display: flex;
     }
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
     @media print {
       body { background: #fff; }
       .toolbar { display: none; }
@@ -205,7 +215,8 @@
         box-shadow: none;
         border: none;
         page-break-after: always;
-        min-height: 92vh;
+        min-height: 185mm;
+        padding: 18px 26px;
         margin: 0;
       }
       .slide:last-child { page-break-after: auto; }
@@ -349,26 +360,28 @@
           <span class="slide-num">Slide 3 / 5 &bull; ~1.5 min</span>
         </div>
         <div class="slide-body">
-          <div class="grid-2">
-            <div class="box">
-              <h3>UML Decision: Explicit <code>alt</code> &amp; Guard Rules</h3>
-              <ul>
-                <li><strong>Use Case:</strong> Stick-figure actors outside the system boundary; high-level user goals inside (avoiding micro-steps).</li>
-                <li><strong>Sequence:</strong> Quote decision modeled with an <code>alt</code> fragment separating <code>[approves] &rarr; IN_REPAIR</code> from <code>[rejects] &rarr; CLOSED_REJECTED</code>, including DB verification calls.</li>
-              </ul>
-              <div class="diagram-pair">
-                <img class="diagram-thumb" src="diagrams/use-case-diagram.svg" alt="Use Case Diagram" />
-                <img class="diagram-thumb" src="diagrams/sequence-diagram.svg" alt="Sequence Diagram" />
-              </div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="box" style="padding:10px 14px;font-size:13.5px;">
+              <h3 style="margin-bottom:4px;font-size:14.5px;">UML: Explicit <code>alt</code> &amp; Guard Rules</h3>
+              Stick-figure actors sit outside the boundary (high-level goals inside). Sequence separates <code>[approves] &rarr; IN_REPAIR</code> from <code>[rejects] &rarr; CLOSED_REJECTED</code>.
             </div>
-            <div class="box">
-              <h3>ERD &amp; DB Decision: Enforcing <code>FR-04</code></h3>
-              <ul>
-                <li><strong>1:0..1 Quote Rule:</strong> <code>UNIQUE</code> on <code>service_quotes.request_id</code> prevents conflicting quotes.</li>
-                <li><strong>Optional Technician (<code>0..1</code>):</strong> <code>technician_id</code> is nullable only in <code>OPEN</code>; enforced via <code>CHECK</code> afterwards.</li>
-                <li><strong>DB Trigger:</strong> <code>trg_prevent_repair_without_approved_quote</code> blocks <code>IN_REPAIR</code> unless an <code>APPROVED</code> quote exists.</li>
-              </ul>
+            <div class="box" style="padding:10px 14px;font-size:13.5px;">
+              <h3 style="margin-bottom:4px;font-size:14.5px;">ERD &amp; DB: Enforcing <code>FR-04</code></h3>
+              <code>UNIQUE</code> quote per request (<code>1:0..1</code>), optional <code>0..1</code> technician when <code>OPEN</code>, and <code>trg_prevent_repair_without_approved_quote</code> blocking unapproved repairs.
+            </div>
+          </div>
+          <div class="diagram-trio">
+            <div class="diagram-card">
+              <img class="diagram-thumb" src="diagrams/use-case-diagram.svg" alt="Use Case Diagram" />
+              <div>Use Case Diagram</div>
+            </div>
+            <div class="diagram-card">
+              <img class="diagram-thumb" src="diagrams/sequence-diagram.svg" alt="Sequence Diagram" />
+              <div>Sequence Diagram</div>
+            </div>
+            <div class="diagram-card">
               <img class="diagram-thumb" src="diagrams/erd-diagram.svg" alt="ERD Diagram" />
+              <div>ERD (Crow's Foot)</div>
             </div>
           </div>
         </div>
