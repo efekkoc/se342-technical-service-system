@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="660" viewBox="0 0 980 660" font-family="Arial, Helvetica, sans-serif">
+  <rect width="980" height="660" fill="#ffffff"/>
+
+  <!-- System Boundary -->
+  <rect x="230" y="25" width="520" height="610" fill="#fafafa" stroke="#222222" stroke-width="2"/>
+  <text x="490" y="55" text-anchor="middle" font-size="16" font-weight="bold" fill="#111111">Technical Service &amp; Repair Tracking System</text>
+
+  <!-- Customer (left) -->
+  <g stroke="#222222" stroke-width="2" fill="none">
+    <circle cx="95" cy="240" r="16"/>
+    <line x1="95" y1="256" x2="95" y2="305"/>
+    <line x1="68" y1="272" x2="122" y2="272"/>
+    <line x1="95" y1="305" x2="73" y2="342"/>
+    <line x1="95" y1="305" x2="117" y2="342"/>
+  </g>
+  <text x="95" y="365" text-anchor="middle" font-size="14" font-weight="bold" fill="#111111">Customer</text>
+
+  <!-- Service Clerk (top-right) -->
+  <g stroke="#222222" stroke-width="2" fill="none">
+    <circle cx="885" cy="145" r="16"/>
+    <line x1="885" y1="161" x2="885" y2="210"/>
+    <line x1="858" y1="177" x2="912" y2="177"/>
+    <line x1="885" y1="210" x2="863" y2="247"/>
+    <line x1="885" y1="210" x2="907" y2="247"/>
+  </g>
+  <text x="885" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#111111">Service Clerk</text>
+
+  <!-- Technician (bottom-right) -->
+  <g stroke="#222222" stroke-width="2" fill="none">
+    <circle cx="885" cy="430" r="16"/>
+    <line x1="885" y1="446" x2="885" y2="495"/>
+    <line x1="858" y1="462" x2="912" y2="462"/>
+    <line x1="885" y1="495" x2="863" y2="532"/>
+    <line x1="885" y1="495" x2="907" y2="532"/>
+  </g>
+  <text x="885" y="555" text-anchor="middle" font-size="14" font-weight="bold" fill="#111111">Technician</text>
+
+  <!-- Use Cases (Customer) -->
+  <ellipse cx="420" cy="110" rx="125" ry="25" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="420" y="115" text-anchor="middle" font-size="13" fill="#111111">Open Service Request</text>
+
+  <ellipse cx="420" cy="240" rx="105" ry="25" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="420" y="245" text-anchor="middle" font-size="13" fill="#111111">Approve Quote</text>
+
+  <ellipse cx="420" cy="305" rx="105" ry="25" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="420" y="310" text-anchor="middle" font-size="13" fill="#111111">Reject Quote</text>
+
+  <!-- Use Cases (Service Clerk) -->
+  <ellipse cx="585" cy="165" rx="115" ry="25" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="585" y="170" text-anchor="middle" font-size="13" fill="#111111">Assign Technician</text>
+
+  <ellipse cx="585" cy="370" rx="115" ry="25" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="585" y="375" text-anchor="middle" font-size="13" fill="#111111">List Pending Quotes</text>
+
+  <ellipse cx="585" cy="100" rx="0" ry="0" fill="none"/>
+  <ellipse cx="420" cy="175" rx="0" ry="0" fill="none"/>
+  <ellipse cx="585" cy="230" rx="0" ry="0" fill="none"/>
+  <ellipse cx="585" cy="305" rx="0" ry="0" fill="none"/>
+
+  <!-- Deliver Device (Clerk) -->
+  <ellipse cx="585" cy="435" rx="110" ry="25" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="585" y="440" text-anchor="middle" font-size="13" fill="#111111">Deliver Device</text>
+
+  <!-- Use Cases (Technician) -->
+  <ellipse cx="470" cy="495" rx="120" ry="25" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="470" y="500" text-anchor="middle" font-size="13" fill="#111111">Prepare Price Quote</text>
+
+  <ellipse cx="470" cy="555" rx="115" ry="25" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="470" y="560" text-anchor="middle" font-size="13" fill="#111111">Perform Repair</text>
+
+  <ellipse cx="470" cy="610" rx="135" ry="22" fill="#ffffff" stroke="#222222" stroke-width="1.8"/>
+  <text x="470" y="615" text-anchor="middle" font-size="13" fill="#111111">List Assigned Open Requests</text>
+
+  <!-- Associations: Customer -->
+  <line x1="125" y1="265" x2="295" y2="110" stroke="#222222" stroke-width="1.5"/>
+  <line x1="125" y1="275" x2="315" y2="240" stroke="#222222" stroke-width="1.5"/>
+  <line x1="125" y1="290" x2="315" y2="305" stroke="#222222" stroke-width="1.5"/>
+
+  <!-- Associations: Service Clerk -->
+  <line x1="855" y1="172" x2="700" y2="165" stroke="#222222" stroke-width="1.5"/>
+  <line x1="855" y1="185" x2="700" y2="370" stroke="#222222" stroke-width="1.5"/>
+  <line x1="855" y1="198" x2="695" y2="435" stroke="#222222" stroke-width="1.5"/>
+
+  <!-- Associations: Technician -->
+  <line x1="855" y1="462" x2="590" y2="495" stroke="#222222" stroke-width="1.5"/>
+  <line x1="855" y1="475" x2="585" y2="555" stroke="#222222" stroke-width="1.5"/>
+  <line x1="855" y1="488" x2="605" y2="610" stroke="#222222" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="720" viewBox="0 0 1020 720" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#222222"/>
+    </marker>
+    <marker id="openarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9" fill="none" stroke="#222222" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1020" height="720" fill="#ffffff"/>
+
+  <!-- Participants -->
+  <!-- Customer x=100, Service Clerk x=300, Technician x=500, Service System x=710, Database x=920 -->
+  <g stroke="#222222" stroke-width="1.5" fill="#fafafa">
+    <rect x="45" y="25" width="110" height="36" rx="4"/>
+    <rect x="240" y="25" width="120" height="36" rx="4"/>
+    <rect x="445" y="25" width="110" height="36" rx="4"/>
+    <rect x="645" y="25" width="130" height="36" rx="4"/>
+    <rect x="865" y="25" width="110" height="36" rx="4"/>
+  </g>
+  <g font-size="13" font-weight="bold" text-anchor="middle" fill="#111111">
+    <text x="100" y="48">Customer</text>
+    <text x="300" y="48">Service Clerk</text>
+    <text x="500" y="48">Technician</text>
+    <text x="710" y="48">Service System</text>
+    <text x="920" y="48">Database</text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#666666" stroke-width="1.2" stroke-dasharray="5,5">
+    <line x1="100" y1="61" x2="100" y2="690"/>
+    <line x1="300" y1="61" x2="300" y2="690"/>
+    <line x1="500" y1="61" x2="500" y2="690"/>
+    <line x1="710" y1="61" x2="710" y2="690"/>
+    <line x1="920" y1="61" x2="920" y2="690"/>
+  </g>
+
+  <!-- Activation Bars -->
+  <g fill="#e9eef5" stroke="#222222" stroke-width="1.2">
+    <!-- 1. Open Request -->
+    <rect x="704" y="95" width="12" height="65"/>
+    <rect x="914" y="110" width="12" height="35"/>
+    <!-- 2. Assign Tech -->
+    <rect x="704" y="185" width="12" height="65"/>
+    <rect x="914" y="200" width="12" height="35"/>
+    <!-- 3. Create Quote -->
+    <rect x="704" y="275" width="12" height="80"/>
+    <rect x="914" y="290" width="12" height="35"/>
+    <!-- 4a. Approve & Start Repair -->
+    <rect x="704" y="410" width="12" height="55"/>
+    <rect x="914" y="425" width="12" height="25"/>
+    <rect x="704" y="485" width="12" height="55"/>
+    <rect x="914" y="500" width="12" height="25"/>
+    <!-- 4b. Reject -->
+    <rect x="704" y="585" width="12" height="75"/>
+    <rect x="914" y="600" width="12" height="30"/>
+  </g>
+
+  <!-- Messages 1: Open Request -->
+  <line x1="100" y1="95" x2="704" y2="95" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="400" y="89" text-anchor="middle" font-size="12" fill="#111111">1: submitRequest(deviceInfo, issueDesc)</text>
+  <line x1="716" y1="112" x2="914" y2="112" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="815" y="106" text-anchor="middle" font-size="11" fill="#111111">2: insertRequest(OPEN)</text>
+  <line x1="914" y1="140" x2="716" y2="140" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="815" y="135" text-anchor="middle" font-size="11" fill="#333333">3: request_id</text>
+  <line x1="704" y1="158" x2="100" y2="158" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="400" y="153" text-anchor="middle" font-size="12" fill="#333333">4: requestCreated(request_id, OPEN)</text>
+
+  <!-- Messages 2: Assign Technician -->
+  <line x1="300" y1="185" x2="704" y2="185" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="502" y="179" text-anchor="middle" font-size="12" fill="#111111">5: assignTechnician(request_id, tech_id)</text>
+  <line x1="716" y1="202" x2="914" y2="202" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="815" y="196" text-anchor="middle" font-size="11" fill="#111111">6: updateStatus(ASSIGNED)</text>
+  <line x1="914" y1="230" x2="716" y2="230" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <line x1="704" y1="248" x2="300" y2="248" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="502" y="243" text-anchor="middle" font-size="12" fill="#333333">7: assignmentConfirmed(ASSIGNED)</text>
+
+  <!-- Messages 3: Create Quote -->
+  <line x1="500" y1="275" x2="704" y2="275" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="602" y="269" text-anchor="middle" font-size="12" fill="#111111">8: createQuote(request_id, notes, cost)</text>
+  <line x1="716" y1="292" x2="914" y2="292" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="815" y="286" text-anchor="middle" font-size="11" fill="#111111">9: insertQuote &amp; QUOTED</text>
+  <line x1="914" y1="320" x2="716" y2="320" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <line x1="704" y1="335" x2="500" y2="335" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="602" y="330" text-anchor="middle" font-size="11" fill="#333333">10: quoteSaved(PENDING_APPROVAL)</text>
+  <line x1="704" y1="354" x2="100" y2="354" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="400" y="349" text-anchor="middle" font-size="12" fill="#333333">11: presentQuote(quote_id, cost, notes)</text>
+
+  <!-- alt Combined Fragment -->
+  <rect x="35" y="372" width="945" height="302" fill="none" stroke="#222222" stroke-width="1.6"/>
+  <polygon points="35,372 88,372 88,390 78,398 35,398" fill="#e9eef5" stroke="#222222" stroke-width="1.4"/>
+  <text x="58" y="389" text-anchor="middle" font-size="12" font-weight="bold" fill="#111111">alt</text>
+  <text x="100" y="390" font-size="12" font-weight="bold" fill="#111111">[Customer approves quote (FR-04)]</text>
+
+  <!-- alt branch 1: Approve -->
+  <line x1="100" y1="412" x2="704" y2="412" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="400" y="406" text-anchor="middle" font-size="12" fill="#111111">12: approveQuote(quote_id)</text>
+  <line x1="716" y1="427" x2="914" y2="427" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="815" y="421" text-anchor="middle" font-size="11" fill="#111111">13: setQuote(APPROVED)</text>
+  <line x1="704" y1="460" x2="100" y2="460" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="400" y="455" text-anchor="middle" font-size="12" fill="#333333">14: quoteApproved(APPROVED)</text>
+
+  <line x1="500" y1="487" x2="704" y2="487" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="602" y="481" text-anchor="middle" font-size="12" fill="#111111">15: startRepair(request_id)</text>
+  <line x1="716" y1="502" x2="914" y2="502" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="815" y="496" text-anchor="middle" font-size="11" fill="#111111">16: checkApproved &amp; IN_REPAIR</text>
+  <line x1="704" y1="535" x2="500" y2="535" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="602" y="530" text-anchor="middle" font-size="12" fill="#333333">17: repairStarted(IN_REPAIR)</text>
+
+  <!-- alt divider -->
+  <line x1="35" y1="552" x2="980" y2="552" stroke="#222222" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <text x="50" y="569" font-size="12" font-weight="bold" fill="#111111">[Customer rejects quote (FR-05)]</text>
+
+  <!-- alt branch 2: Reject -->
+  <line x1="100" y1="587" x2="704" y2="587" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="400" y="581" text-anchor="middle" font-size="12" fill="#111111">18: rejectQuote(quote_id)</text>
+  <line x1="716" y1="602" x2="914" y2="602" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="815" y="596" text-anchor="middle" font-size="11" fill="#111111">19: REJECTED &amp; CLOSED_REJECTED</text>
+  <line x1="704" y1="636" x2="100" y2="636" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="400" y="631" text-anchor="middle" font-size="12" fill="#333333">20: requestClosed(CLOSED_REJECTED)</text>
+  <line x1="704" y1="656" x2="500" y2="656" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#openarrow)"/>
+  <text x="602" y="651" text-anchor="middle" font-size="11" fill="#333333">21: quoteRejectedNotice(noRepair)</text>
+</svg>

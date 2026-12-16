@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SE 342 Midterm — Technical Service & Repair Tracking System</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #1a202c;
+      --muted: #4a5568;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #cbd5e1;
+      --ok: #15803d;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .deck {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 64px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 10px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .toolbar button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .toolbar button.secondary {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+    .slide {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 44px;
+      margin-bottom: 24px;
+      min-height: 580px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+    .slide-header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .slide-header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: var(--accent);
+    }
+    .slide-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .slide-body {
+      flex: 1;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .slide-footer {
+      margin-top: 20px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .step {
+      background: var(--accent-soft);
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .step.reject {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .arrow { font-weight: 700; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      word-break: break-word;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    ul { margin: 8px 0; padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .diagram-thumb {
+      max-height: 170px;
+      width: 100%;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      padding: 4px;
+    }
+    .diagram-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    body.present-mode .deck {
+      max-width: 100%;
+      margin: 0;
+      padding: 16px;
+    }
+    body.present-mode .slide {
+      display: none;
+      min-height: calc(100vh - 96px);
+    }
+    body.present-mode .slide.active {
+      display: flex;
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .deck { margin: 0; padding: 0; max-width: 100%; }
+      .slide {
+        display: flex !important;
+        box-shadow: none;
+        border: none;
+        page-break-after: always;
+        min-height: 92vh;
+        margin: 0;
+      }
+      .slide:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="toolbar">
+      <div>
+        <strong>SE 342 Midterm Presentation</strong> — Technical Service &amp; Repair Tracking System (5 Slides / 6 Min)
+      </div>
+      <div>
+        <button class="secondary" onclick="togglePresent()">Present Mode (← / →)</button>
+        <button class="secondary" onclick="prevSlide()">← Prev</button>
+        <button class="secondary" onclick="nextSlide()">Next →</button>
+        <button onclick="window.print()">Export PDF</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-slide="1">
+      <div>
+        <div class="slide-header">
+          <h1>1. Project Flow &amp; Requirements</h1>
+          <span class="slide-num">Slide 1 / 5 &bull; ~1 min</span>
+        </div>
+        <div class="slide-body">
+          <p><strong>Goal:</strong> Model a Technical Service &amp; Repair Tracking System (<code>FR-01..FR-08</code>, <code>NFR-01..NFR-03</code>) before implementation.</p>
+          <div class="flow">
+            <span class="step">Customer Opens Request (OPEN)</span>
+            <span class="arrow">&rarr;</span>
+            <span class="step">Clerk Assigns Tech (ASSIGNED)</span>
+            <span class="arrow">&rarr;</span>
+            <span class="step">Tech Quotes (QUOTED)</span>
+            <span class="arrow">&rarr;</span>
+            <span class="step">Approved &rarr; IN_REPAIR &rarr; DELIVERED</span>
+            <span class="arrow">/</span>
+            <span class="step reject">Rejected &rarr; CLOSED_REJECTED</span>
+          </div>
+          <div class="grid-2">
+            <div class="box">
+              <h3>Functional Scope (8 FRs)</h3>
+              <ul>
+                <li><code>FR-01..02</code>: Request intake &amp; technician assignment.</li>
+                <li><code>FR-03..05</code>: Inspection quote, <strong>approval guard</strong> (no repair without approval), and rejection closure.</li>
+                <li><code>FR-06</code>: Repair completion &amp; customer delivery.</li>
+                <li><code>FR-07..08</code>: Open requests by technician &amp; pending quotes.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>Measurable NFRs &amp; Boundaries</h3>
+              <ul>
+                <li><code>NFR-01</code>: 100% enforcement of PK/FK, <code>UNIQUE</code>, and <code>CHECK</code> rules.</li>
+                <li><code>NFR-02</code>: Reporting queries &le; 100 ms up to 10k requests via indexes.</li>
+                <li><code>NFR-03</code>: Restricted status enums &amp; ISO-8601 timestamps.</li>
+                <li><strong>Out of Scope:</strong> Web UI, API, and dynamic tests (Final).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Turgut Efekan Koç (220706050) &bull; Individual Project</span>
+        <span>SE 342 Software Testing &amp; Verification</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-slide="2">
+      <div>
+        <div class="slide-header">
+          <h1>2. Jira Project Plan (<code>TSTS</code>)</h1>
+          <span class="slide-num">Slide 2 / 5 &bull; ~1 min</span>
+        </div>
+        <div class="slide-body">
+          <p><strong>Project URL:</strong> <code>efekoc12345.atlassian.net/jira/software/projects/TSTS/boards/34/backlog</code></p>
+          <p>Structured into <strong>5 Sprints</strong> and <strong>5 Epics</strong>, balanced at <strong>2 Stories + 4 Tasks</strong> per Epic (35 active items total) with priorities distributed across Highest, High, Medium, Low, and Lowest.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Epic Key</th>
+                <th>Sprint</th>
+                <th>Scope</th>
+                <th>Breakdown</th>
+                <th>Requirement Links</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>TSTS-1</code></td>
+                <td>Sprint 1</td>
+                <td>Requirements Analysis &amp; Scope</td>
+                <td>2 Stories, 4 Tasks</td>
+                <td><code>FR-01..FR-08</code>, <code>NFR-01..03</code></td>
+              </tr>
+              <tr>
+                <td><code>TSTS-24</code></td>
+                <td>Sprint 2</td>
+                <td>System Modeling &amp; UML Diagrams</td>
+                <td>2 Stories, 4 Tasks</td>
+                <td><code>FR-01..FR-08</code> (Use Case &amp; Seq)</td>
+              </tr>
+              <tr>
+                <td><code>TSTS-2</code></td>
+                <td>Sprint 3</td>
+                <td>Database Design (ERD) &amp; SQL</td>
+                <td>2 Stories, 4 Tasks</td>
+                <td><code>FR-04</code>, <code>FR-07..08</code>, <code>NFR-01..03</code></td>
+              </tr>
+              <tr>
+                <td><code>TSTS-3</code></td>
+                <td>Sprint 4</td>
+                <td>Static Testing &amp; Review</td>
+                <td>2 Stories, 4 Tasks</td>
+                <td>4 Methods + 2 Inspection Findings</td>
+              </tr>
+              <tr>
+                <td><code>TSTS-25</code></td>
+                <td>Sprint 5</td>
+                <td>Midterm Presentation &amp; Submission</td>
+                <td>2 Stories, 4 Tasks</td>
+                <td>5-Slide Deck, README, Verification</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px;">Diagrams (<code>use-case-diagram.svg</code>, <code>sequence-diagram.svg</code>, <code>erd-diagram.svg</code>) are attached directly to <code>TSTS-8</code>, <code>TSTS-9</code>, and <code>TSTS-11</code>.</p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Turgut Efekan Koç (220706050) &bull; Individual Project</span>
+        <span>SE 342 Software Testing &amp; Verification</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-slide="3">
+      <div>
+        <div class="slide-header">
+          <h1>3. Key Design Decision (UML &amp; ERD)</h1>
+          <span class="slide-num">Slide 3 / 5 &bull; ~1.5 min</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="box">
+              <h3>UML Decision: Explicit <code>alt</code> &amp; Guard Rules</h3>
+              <ul>
+                <li><strong>Use Case:</strong> Stick-figure actors outside the system boundary; high-level user goals inside (avoiding micro-steps).</li>
+                <li><strong>Sequence:</strong> Quote decision modeled with an <code>alt</code> fragment separating <code>[approves] &rarr; IN_REPAIR</code> from <code>[rejects] &rarr; CLOSED_REJECTED</code>, including DB verification calls.</li>
+              </ul>
+              <div class="diagram-pair">
+                <img class="diagram-thumb" src="diagrams/use-case-diagram.svg" alt="Use Case Diagram" />
+                <img class="diagram-thumb" src="diagrams/sequence-diagram.svg" alt="Sequence Diagram" />
+              </div>
+            </div>
+            <div class="box">
+              <h3>ERD &amp; DB Decision: Enforcing <code>FR-04</code></h3>
+              <ul>
+                <li><strong>1:0..1 Quote Rule:</strong> <code>UNIQUE</code> on <code>service_quotes.request_id</code> prevents conflicting quotes.</li>
+                <li><strong>Optional Technician (<code>0..1</code>):</strong> <code>technician_id</code> is nullable only in <code>OPEN</code>; enforced via <code>CHECK</code> afterwards.</li>
+                <li><strong>DB Trigger:</strong> <code>trg_prevent_repair_without_approved_quote</code> blocks <code>IN_REPAIR</code> unless an <code>APPROVED</code> quote exists.</li>
+              </ul>
+              <img class="diagram-thumb" src="diagrams/erd-diagram.svg" alt="ERD Diagram" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Turgut Efekan Koç (220706050) &bull; Individual Project</span>
+        <span>SE 342 Software Testing &amp; Verification</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-slide="4">
+      <div>
+        <div class="slide-header">
+          <h1>4. Runnable SQLite Database &amp; Query Outputs</h1>
+          <span class="slide-num">Slide 4 / 5 &bull; ~1.5 min</span>
+        </div>
+        <div class="slide-body">
+          <p>Executed cleanly from an empty database: <code>schema.sql</code> &rarr; <code>seed.sql</code> &rarr; <code>queries.sql</code> (<code>PRAGMA foreign_keys = ON</code>).</p>
+          <div class="box" style="margin-bottom:14px;">
+            <h3>Query 1 (<code>FR-07</code>): Open Requests Assigned to Technician 1 (Ahmet Yilmaz)</h3>
+            <table>
+              <thead>
+                <tr><th>request_id</th><th>customer_name</th><th>device_info</th><th>priority</th><th>status</th><th>created_at</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>2</td><td>Ayse Demir</td><td>Laptop - Lenovo ThinkPad X1</td><td>HIGH</td><td>ASSIGNED</td><td>2026-12-07T10:00:00Z</td></tr>
+                <tr><td>3</td><td>Ceren Yildiz</td><td>Laptop - Apple MacBook Air M2</td><td>MEDIUM</td><td>QUOTED</td><td>2026-12-06T12:00:00Z</td></tr>
+                <tr><td>4</td><td>Deniz Arslan</td><td>Console - Sony PlayStation 5</td><td>URGENT</td><td>IN_REPAIR</td><td>2026-12-05T14:30:00Z</td></tr>
+              </tbody>
+            </table>
+            <p style="margin:6px 0 0;font-size:13px;color:var(--muted);"><em>Closed request #6 (DELIVERED) is excluded; open statuses = OPEN, ASSIGNED, QUOTED, IN_REPAIR, REPAIR_COMPLETED.</em></p>
+          </div>
+          <div class="box">
+            <h3>Query 2 (<code>FR-08</code>): Quotes Awaiting Customer Decision (<code>PENDING_APPROVAL</code>)</h3>
+            <table style="font-size:12px;">
+              <thead>
+                <tr><th>quote_id</th><th>request_id</th><th>customer</th><th>device_model</th><th>technician</th><th>cost</th><th>req_status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>3</td><td>Ceren Yildiz</td><td>Apple MacBook Air M2</td><td>Ahmet Yilmaz</td><td>4250.0</td><td>QUOTED</td></tr>
+                <tr><td>2</td><td>5</td><td>Burak Sahin</td><td>Samsung Galaxy Tab S9</td><td>Zeynep Kaya</td><td>3600.0</td><td>QUOTED</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Turgut Efekan Koç (220706050) &bull; Individual Project</span>
+        <span>SE 342 Software Testing &amp; Verification</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-slide="5">
+      <div>
+        <div class="slide-header">
+          <h1>5. Static Testing Finding &amp; LLM Verification</h1>
+          <span class="slide-num">Slide 5 / 5 &bull; ~1 min</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="box">
+              <h3>Static Review (Inspection)</h3>
+              <p>Documented all 4 methods (Informal Review, Walkthrough, Technical Review, Inspection) and inspected <code>01-requirements.md</code>, <code>04-erd.md</code>, and <code>schema.sql</code>:</p>
+              <ul>
+                <li><strong>Finding 1 (<code>schema.sql</code>):</strong> Initial draft lacked DB enforcement for <code>FR-04</code>. Added <code>trg_prevent_repair_without_approved_quote</code> and verified it blocks <code>IN_REPAIR</code> on <code>request_id = 3</code>.</li>
+                <li><strong>Finding 2 (<code>04-erd.md</code> &amp; <code>schema.sql</code>):</strong> Fixed technician modality from mandatory <code>1</code> to optional <code>0..1</code> and added <code>CHECK</code> constraints for <code>technician_id</code> and <code>delivered_at</code>.</li>
+              </ul>
+            </div>
+            <div class="box">
+              <h3>LLM Usage &amp; Verification</h3>
+              <ul>
+                <li><strong>Database Verification:</strong> Ran <code>schema.sql</code>, <code>seed.sql</code>, and <code>queries.sql</code> locally on <code>sqlite3</code> and tested negative constraint/trigger failures directly.</li>
+                <li><strong>Diagram Fixes:</strong> Replaced generic box actors with stick-figure SVG diagrams and removed unnecessary low-level Use Case sub-steps.</li>
+                <li><strong>Jira Fixes:</strong> Verified localized issue types, rebalanced all 5 Epics/Sprints (2 Stories + 4 Tasks each), and smoothed priority distribution across all 5 levels.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Turgut Efekan Koç (220706050) &bull; Individual Project</span>
+        <span>SE 342 Software Testing &amp; Verification</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let current = 1;
+    const total = 5;
+    function showSlide(n) {
+      current = Math.max(1, Math.min(total, n));
+      document.querySelectorAll('.slide').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.slide) === current);
+      });
+    }
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+    function togglePresent() {
+      document.body.classList.toggle('present-mode');
+      showSlide(current);
+    }
+    document.addEventListener('keydown', e => {
+      if (!document.body.classList.contains('present-mode')) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'Escape') document.body.classList.remove('present-mode');
+    });
+  </script>
+</body>
+</html>
