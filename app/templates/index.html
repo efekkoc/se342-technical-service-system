@@ -2,197 +2,427 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Technical Service &amp; Repair Tracking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServiceFlow — Technical Service &amp; Repair Tracking</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 24px; background: #f5f7fa; color: #1a202c; }
-    h1 { color: #1d4ed8; margin-bottom: 6px; }
-    .msg { padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; font-weight: 600; }
-    .msg.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .msg.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 18px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
-    th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
-    th { background: #f1f5f9; }
-    input, select, button { padding: 6px 9px; font-size: 13px; border: 1px solid #cbd5e1; border-radius: 4px; }
-    button { background: #1d4ed8; color: #fff; border: none; cursor: pointer; font-weight: 600; }
-    button.danger { background: #dc2626; }
-    button.ok { background: #15803d; }
-    .inline-form { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #0f172a;
+    }
+    .brand h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; }
+    .pill-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+
+    .container { max-width: 1320px; margin: 24px auto; padding: 0 24px 60px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 28px; font-weight: 700; margin-top: 4px; color: var(--text); }
+
+    .msg {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .msg.ok { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .msg.err { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .card h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text); }
+    .tag-fr {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .inline-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    input, select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    button {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:hover { opacity: 0.92; transform: translateY(-1px); }
+    button.ok { background: linear-gradient(135deg, #059669, #10b981); }
+    button.danger { background: linear-gradient(135deg, #dc2626, #ef4444); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 10px; text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; background: rgba(15, 23, 42, 0.45); }
+    tr:hover td { background: rgba(39, 52, 73, 0.45); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .st-OPEN { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .st-ASSIGNED { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; }
+    .st-QUOTED { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .st-IN_REPAIR { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    .st-REPAIR_COMPLETED { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
+    .st-DELIVERED { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .st-CLOSED_REJECTED { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .pr-URGENT { color: #f87171; font-weight: 700; }
+    .pr-HIGH { color: #fb923c; font-weight: 700; }
+    .pr-MEDIUM { color: #cbd5e1; font-weight: 600; }
+    .pr-LOW { color: #64748b; }
+
+    .count-bar {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid, .grid-2 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <h1>Technical Service &amp; Repair Tracking System</h1>
-  <p>SE 342 Final Project &bull; Turgut Efekan Koç (220706050)</p>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">SF</div>
+      <div>
+        <h1>Technical Service &amp; Repair Tracking System</h1>
+        <small>SE 342 Final Project &bull; Turgut Efekan Koç (220706050)</small>
+      </div>
+    </div>
+    <span class="pill-live"><span class="dot"></span> SQLite Connected</span>
+  </header>
 
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for cat, text in messages %}
-      <div class="msg {{ cat }}">{{ text }}</div>
-    {% endfor %}
-  {% endwith %}
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, text in messages %}
+        <div class="msg {{ cat }}">{{ text }}</div>
+      {% endfor %}
+    {% endwith %}
 
-  <div class="card">
-    <h3>New Service Request (FR-01)</h3>
-    <form class="inline-form" method="post" action="/requests">
-      <select name="customer_id" required>
-        {% for c in customers %}
-          <option value="{{ c.customer_id }}">{{ c.full_name }}</option>
-        {% endfor %}
-      </select>
-      <select name="device_id" required>
-        {% for d in devices %}
-          <option value="{{ d.device_id }}">{{ d.customer_name }} — {{ d.brand }} {{ d.model }}</option>
-        {% endfor %}
-      </select>
-      <input type="text" name="issue_description" placeholder="Issue description" required />
-      <select name="priority">
-        <option value="LOW">LOW</option>
-        <option value="MEDIUM" selected>MEDIUM</option>
-        <option value="HIGH">HIGH</option>
-        <option value="URGENT">URGENT</option>
-      </select>
-      <button type="submit">Open Request</button>
-    </form>
-  </div>
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Total Requests</div>
+        <div class="kpi-value">{{ requests_list|length }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Technician Open Queue</div>
+        <div class="kpi-value">{{ tech_open_requests|length }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Pending Customer Quotes</div>
+        <div class="kpi-value">{{ pending_quotes|length }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Filtered Report Matches</div>
+        <div class="kpi-value">{{ filtered_report.count }}</div>
+      </div>
+    </section>
 
-  <div class="card">
-    <h3>All Service Requests &amp; Workflow Actions (FR-02 .. FR-06)</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th><th>Customer</th><th>Device</th><th>Technician</th><th>Priority</th><th>Status</th><th>Quote</th><th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for r in requests_list %}
-        <tr>
-          <td>#{{ r.request_id }}</td>
-          <td>{{ r.customer_name }}</td>
-          <td>{{ r.device_info }}</td>
-          <td>{{ r.technician_name or '—' }}</td>
-          <td>{{ r.priority }}</td>
-          <td><strong>{{ r.status }}</strong></td>
-          <td>{% if r.quote_id %}{{ r.estimated_cost }} ({{ r.quote_status }}){% else %}—{% endif %}</td>
-          <td>
-            {% if r.status == 'OPEN' %}
-              <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/assign">
-                <select name="technician_id">
-                  {% for t in technicians %}<option value="{{ t.technician_id }}">{{ t.full_name }}</option>{% endfor %}
-                </select>
-                <button type="submit">Assign</button>
-              </form>
-            {% elif r.status == 'ASSIGNED' %}
-              <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/quote">
-                <input type="hidden" name="technician_id" value="{{ r.technician_id }}" />
-                <input type="text" name="inspection_notes" placeholder="Notes" required />
-                <input type="number" step="0.01" name="estimated_cost" placeholder="Cost" required />
-                <button type="submit">Create Quote</button>
-              </form>
-            {% elif r.status == 'QUOTED' %}
-              {% if r.quote_status == 'PENDING_APPROVAL' %}
-                <form class="inline-form" method="post" action="/quotes/{{ r.quote_id }}/decide">
-                  <button class="ok" type="submit" name="decision" value="APPROVED">Approve</button>
-                  <button class="danger" type="submit" name="decision" value="REJECTED">Reject</button>
-                </form>
-              {% endif %}
-              <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/start-repair">
-                <button type="submit">Start Repair</button>
-              </form>
-            {% elif r.status == 'IN_REPAIR' %}
-              <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/complete-repair">
-                <button type="submit">Complete Repair</button>
-              </form>
-            {% elif r.status == 'REPAIR_COMPLETED' %}
-              <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/deliver">
-                <button class="ok" type="submit">Deliver Device</button>
-              </form>
-            {% else %}
-              Closed
-            {% endif %}
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+    <section class="card">
+      <div class="card-head">
+        <h3>New Service Request</h3>
+        <span class="tag-fr">FR-01</span>
+      </div>
+      <form class="inline-form" method="post" action="/requests">
+        <select name="customer_id" required>
+          {% for c in customers %}
+            <option value="{{ c.customer_id }}">{{ c.full_name }}</option>
+          {% endfor %}
+        </select>
+        <select name="device_id" required>
+          {% for d in devices %}
+            <option value="{{ d.device_id }}">{{ d.customer_name }} — {{ d.brand }} {{ d.model }}</option>
+          {% endfor %}
+        </select>
+        <input type="text" name="issue_description" placeholder="Describe the device issue..." style="min-width:240px;" required />
+        <select name="priority">
+          <option value="LOW">LOW</option>
+          <option value="MEDIUM" selected>MEDIUM</option>
+          <option value="HIGH">HIGH</option>
+          <option value="URGENT">URGENT</option>
+        </select>
+        <button type="submit">+ Open Request</button>
+      </form>
+    </section>
 
-  <div class="card">
-    <h3>Open Requests by Technician (FR-07)</h3>
-    <form class="inline-form" method="get" action="/">
-      <select name="tech_id">
-        {% for t in technicians %}
-          <option value="{{ t.technician_id }}" {% if t.technician_id == selected_tech_id %}selected{% endif %}>{{ t.full_name }}</option>
-        {% endfor %}
-      </select>
-      <button type="submit">Show</button>
-    </form>
-    <table>
-      <thead><tr><th>ID</th><th>Customer</th><th>Device</th><th>Priority</th><th>Status</th></tr></thead>
-      <tbody>
-        {% for r in tech_open_requests %}
-          <tr><td>#{{ r.request_id }}</td><td>{{ r.customer_name }}</td><td>{{ r.device_info }}</td><td>{{ r.priority }}</td><td>{{ r.status }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-
-  <div class="card">
-    <h3>Pending Price Quotes (FR-08)</h3>
-    <table>
-      <thead><tr><th>Quote</th><th>Request</th><th>Customer</th><th>Device</th><th>Technician</th><th>Cost</th></tr></thead>
-      <tbody>
-        {% for q in pending_quotes %}
-          <tr><td>#{{ q.quote_id }}</td><td>#{{ q.request_id }}</td><td>{{ q.customer_name }}</td><td>{{ q.device_model }}</td><td>{{ q.technician_name }}</td><td>{{ q.estimated_cost }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-
-  <div class="card">
-    <h3>Filtered Service Request Report (FR-09, FR-10)</h3>
-    <form class="inline-form" method="get" action="/">
-      <select name="filter_status">
-        <option value="">All Statuses</option>
-        {% for s in all_statuses %}
-          <option value="{{ s }}" {% if filter_params.status == s %}selected{% endif %}>{{ s }}</option>
-        {% endfor %}
-      </select>
-      <select name="filter_priority">
-        <option value="">All Priorities</option>
-        {% for p in all_priorities %}
-          <option value="{{ p }}" {% if filter_params.priority == p %}selected{% endif %}>{{ p }}</option>
-        {% endfor %}
-      </select>
-      <select name="filter_tech_id">
-        <option value="">All Technicians</option>
-        {% for t in technicians %}
-          <option value="{{ t.technician_id }}" {% if filter_params.tech_id == (t.technician_id|string) %}selected{% endif %}>{{ t.full_name }}</option>
-        {% endfor %}
-      </select>
-      <input type="date" name="date_from" value="{{ filter_params.date_from }}" />
-      <input type="date" name="date_to" value="{{ filter_params.date_to }}" />
-      <button type="submit">Apply Filters</button>
-    </form>
-    <p><strong>Matching Records: {{ filtered_report.count }}</strong></p>
-    {% if filtered_report.count == 0 %}
-      <p>No matching service requests found (0).</p>
-    {% else %}
+    <section class="card">
+      <div class="card-head">
+        <h3>All Service Requests &amp; Workflow Actions</h3>
+        <span class="tag-fr">FR-02 .. FR-06</span>
+      </div>
       <table>
-        <thead><tr><th>ID</th><th>Customer</th><th>Device</th><th>Technician</th><th>Priority</th><th>Status</th><th>Created At</th></tr></thead>
+        <thead>
+          <tr>
+            <th>ID</th><th>Customer</th><th>Device</th><th>Technician</th><th>Priority</th><th>Status</th><th>Quote</th><th>Actions</th>
+          </tr>
+        </thead>
         <tbody>
-          {% for r in filtered_report["items"] %}
-            <tr>
-              <td>#{{ r.request_id }}</td>
-              <td>{{ r.customer_name }}</td>
-              <td>{{ r.device_info }}</td>
-              <td>{{ r.technician_name or '—' }}</td>
-              <td>{{ r.priority }}</td>
-              <td>{{ r.status }}</td>
-              <td>{{ r.created_at }}</td>
-            </tr>
+          {% for r in requests_list %}
+          <tr>
+            <td><strong>#{{ r.request_id }}</strong></td>
+            <td>{{ r.customer_name }}</td>
+            <td>{{ r.device_info }}</td>
+            <td>{{ r.technician_name or '—' }}</td>
+            <td><span class="pr-{{ r.priority }}">{{ r.priority }}</span></td>
+            <td><span class="badge st-{{ r.status }}">{{ r.status }}</span></td>
+            <td>{% if r.quote_id %}{{ r.estimated_cost }} TL ({{ r.quote_status }}){% else %}—{% endif %}</td>
+            <td>
+              {% if r.status == 'OPEN' %}
+                <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/assign">
+                  <select name="technician_id">
+                    {% for t in technicians %}<option value="{{ t.technician_id }}">{{ t.full_name }}</option>{% endfor %}
+                  </select>
+                  <button type="submit">Assign</button>
+                </form>
+              {% elif r.status == 'ASSIGNED' %}
+                <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/quote">
+                  <input type="hidden" name="technician_id" value="{{ r.technician_id }}" />
+                  <input type="text" name="inspection_notes" placeholder="Inspection notes" required />
+                  <input type="number" step="0.01" name="estimated_cost" placeholder="Cost" style="width:95px;" required />
+                  <button type="submit">Create Quote</button>
+                </form>
+              {% elif r.status == 'QUOTED' %}
+                <div class="inline-form">
+                  {% if r.quote_status == 'PENDING_APPROVAL' %}
+                    <form class="inline-form" method="post" action="/quotes/{{ r.quote_id }}/decide">
+                      <button class="ok" type="submit" name="decision" value="APPROVED">Approve</button>
+                      <button class="danger" type="submit" name="decision" value="REJECTED">Reject</button>
+                    </form>
+                  {% endif %}
+                  <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/start-repair">
+                    <button type="submit">Start Repair</button>
+                  </form>
+                </div>
+              {% elif r.status == 'IN_REPAIR' %}
+                <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/complete-repair">
+                  <button type="submit">Complete Repair</button>
+                </form>
+              {% elif r.status == 'REPAIR_COMPLETED' %}
+                <form class="inline-form" method="post" action="/requests/{{ r.request_id }}/deliver">
+                  <button class="ok" type="submit">Deliver Device</button>
+                </form>
+              {% else %}
+                <span style="color:var(--muted);">Closed</span>
+              {% endif %}
+            </td>
+          </tr>
           {% endfor %}
         </tbody>
       </table>
-    {% endif %}
-  </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head">
+          <h3>Open Requests by Technician</h3>
+          <span class="tag-fr">FR-07</span>
+        </div>
+        <form class="inline-form" method="get" action="/">
+          <select name="tech_id">
+            {% for t in technicians %}
+              <option value="{{ t.technician_id }}" {% if t.technician_id == selected_tech_id %}selected{% endif %}>{{ t.full_name }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit">Show</button>
+        </form>
+        <table>
+          <thead><tr><th>ID</th><th>Customer</th><th>Device</th><th>Priority</th><th>Status</th></tr></thead>
+          <tbody>
+            {% for r in tech_open_requests %}
+              <tr>
+                <td>#{{ r.request_id }}</td>
+                <td>{{ r.customer_name }}</td>
+                <td>{{ r.device_info }}</td>
+                <td><span class="pr-{{ r.priority }}">{{ r.priority }}</span></td>
+                <td><span class="badge st-{{ r.status }}">{{ r.status }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h3>Pending Price Quotes</h3>
+          <span class="tag-fr">FR-08</span>
+        </div>
+        <table>
+          <thead><tr><th>Quote</th><th>Req</th><th>Customer</th><th>Device</th><th>Cost</th></tr></thead>
+          <tbody>
+            {% for q in pending_quotes %}
+              <tr>
+                <td>#{{ q.quote_id }}</td>
+                <td>#{{ q.request_id }}</td>
+                <td>{{ q.customer_name }}</td>
+                <td>{{ q.device_model }}</td>
+                <td><strong>{{ q.estimated_cost }} TL</strong></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>Filtered Service Request Report</h3>
+        <span class="tag-fr">FR-09 &bull; FR-10</span>
+      </div>
+      <form class="inline-form" method="get" action="/">
+        <select name="filter_status">
+          <option value="">All Statuses</option>
+          {% for s in all_statuses %}
+            <option value="{{ s }}" {% if filter_params.status == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <select name="filter_priority">
+          <option value="">All Priorities</option>
+          {% for p in all_priorities %}
+            <option value="{{ p }}" {% if filter_params.priority == p %}selected{% endif %}>{{ p }}</option>
+          {% endfor %}
+        </select>
+        <select name="filter_tech_id">
+          <option value="">All Technicians</option>
+          {% for t in technicians %}
+            <option value="{{ t.technician_id }}" {% if filter_params.tech_id == (t.technician_id|string) %}selected{% endif %}>{{ t.full_name }}</option>
+          {% endfor %}
+        </select>
+        <input type="date" name="date_from" value="{{ filter_params.date_from }}" />
+        <input type="date" name="date_to" value="{{ filter_params.date_to }}" />
+        <button type="submit">Apply Filters</button>
+      </form>
+      <div class="count-bar"><strong>Matching Records: {{ filtered_report.count }}</strong></div>
+      {% if filtered_report.count == 0 %}
+        <p style="color:var(--muted);margin-top:10px;">No matching service requests found (0).</p>
+      {% else %}
+        <table>
+          <thead><tr><th>ID</th><th>Customer</th><th>Device</th><th>Technician</th><th>Priority</th><th>Status</th><th>Created At</th></tr></thead>
+          <tbody>
+            {% for r in filtered_report["items"] %}
+              <tr>
+                <td><strong>#{{ r.request_id }}</strong></td>
+                <td>{{ r.customer_name }}</td>
+                <td>{{ r.device_info }}</td>
+                <td>{{ r.technician_name or '—' }}</td>
+                <td><span class="pr-{{ r.priority }}">{{ r.priority }}</span></td>
+                <td><span class="badge st-{{ r.status }}">{{ r.status }}</span></td>
+                <td>{{ r.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+    </section>
+  </main>
 </body>
 </html>

@@ -16,4 +16,4 @@ tests/test_filtered_reporting.py::test_tc09_filter_invalid_status_and_inverted_d
 tests/test_filtered_reporting.py::test_tc10_end_to_end_workflow_integration PASSED [ 90%]
 tests/test_filtered_reporting.py::test_tc11_web_ui_filtered_report_zero_and_match PASSED [100%]
 
-============================== 11 passed in 0.25s ==============================
+============================== 11 passed in 0.27s ==============================
