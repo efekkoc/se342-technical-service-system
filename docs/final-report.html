@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SE 342 Final Report — Turgut Efekan Koç (220706050)</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 32px 42px; color: #1a202c; line-height: 1.5; font-size: 13px; }
+    h1 { color: #1d4ed8; border-bottom: 2px solid #1d4ed8; padding-bottom: 8px; font-size: 21px; }
+    h2 { color: #1e40af; margin-top: 22px; font-size: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+    h3 { color: #334155; font-size: 14px; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 11.5px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; word-break: break-word; }
+    th { background: #f1f5f9; font-weight: 600; }
+    code, pre { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+    code { padding: 1px 4px; }
+    pre { padding: 10px; white-space: pre-wrap; }
+    .meta { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; }
+    .pass { color: #15803d; font-weight: 700; }
+    .fail { color: #b91c1c; font-weight: 700; }
+    @page { size: A4; margin: 14mm; }
+  </style>
+</head>
+<body>
+  <h1>SE 342 — Software Validation and Testing: Final Report</h1>
+  <div class="meta">
+    <strong>Student:</strong> Turgut Efekan Koç &nbsp;|&nbsp;
+    <strong>Student ID:</strong> 220706050 &nbsp;|&nbsp;
+    <strong>Date:</strong> December 29, 2026<br/>
+    <strong>Jira Project:</strong> https://efekoc12345.atlassian.net/jira/software/projects/TSTS/summary<br/>
+    <strong>GitHub Repository:</strong> https://github.com/efekkoc/se342-technical-service-midterm<br/>
+    <strong>Demo Video (YouTube Unlisted, max 3 min):</strong> <em>[Paste YouTube Unlisted Link Here Before Blackboard Upload]</em>
+  </div>
+
+  <h2>1. Implemented Application &amp; New Module (Section A)</h2>
+  <p>The midterm design (<code>FR-01..FR-08</code>, <code>NFR-01..NFR-03</code>) was converted into a working Python <strong>Flask + SQLite</strong> web application (<code>app/db.py</code>, <code>app/services.py</code>, <code>app/web.py</code>, <code>app/templates/index.html</code>) backed by <code>technical_service.db</code> (<code>sql/schema.sql</code>, <code>sql/seed.sql</code>).</p>
+  <p><strong>Selected New Module — Option 2: Multi-Criteria Filtered Reporting (<code>FR-09</code>, <code>FR-10</code>):</strong></p>
+  <ul>
+    <li><strong>FR-09 (Multi-Criteria Filtered Reporting):</strong> Filters service requests by multiple criteria simultaneously (<code>status</code>, <code>priority</code>, <code>technician_id</code>, <code>date_from</code>, <code>date_to</code>) via both the Web UI and <code>GET /api/reports/filter</code>, displaying the matching list and exact record count.</li>
+    <li><strong>FR-10 (Empty Result &amp; Input Validation):</strong> Returns an empty list and <code>Matching Records: 0</code> when no records match, and rejects invalid status/priority values or inverted date ranges (<code>date_from &gt; date_to</code>).</li>
+    <li><strong>Design &amp; Jira Updates:</strong> Added <code>FR-09</code> and <code>FR-10</code> to <code>docs/01-requirements.md</code>, added <code>UC10</code> to <code>docs/03-uml-diagrams.md</code>, and created <strong>Sprint 6</strong> / Epic <code>TSTS-38</code> with Stories (<code>TSTS-40</code>, <code>TSTS-41</code>), Tasks (<code>TSTS-42..TSTS-45</code>), and Bug (<code>TSTS-46</code>), all transitioned to <em>Tamam (Done)</em>.</li>
+  </ul>
+
+  <h2>2. Static Testing Findings (Section B)</h2>
+  <p><strong>Method:</strong> Formal Code &amp; Specification Inspection on <code>app/services.py</code>, <code>app/web.py</code>, <code>app/db.py</code>, and <code>app/templates/index.html</code>.</p>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Checklist Item</th><th>Inspected Location / Jira</th><th>Finding &amp; Action</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Are all dynamic SQL filter queries parameterized against SQL injection?</td>
+        <td><code>app/services.py</code> (<code>filter_service_requests</code>, lines 180–214)</td>
+        <td><strong>Pass:</strong> All filter values use <code>?</code> placeholders and <code>status</code>/<code>priority</code> are validated against <code>ALL_STATUSES</code>/<code>ALL_PRIORITIES</code> allowlists.</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Are SQLite foreign keys enforced and connections closed on errors?</td>
+        <td><code>app/db.py</code> (lines 10–16), <code>app/web.py</code> (<code>finally: conn.close()</code>)</td>
+        <td><strong>Pass:</strong> <code>PRAGMA foreign_keys = ON</code> is executed on every connection and all routes close connections in <code>finally:</code> blocks.</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Do Jinja2 template expressions safely access dictionary keys?</td>
+        <td><code>app/templates/index.html</code> (line 182) &amp; <code>TSTS-46</code></td>
+        <td><strong>Defect Found:</strong> <code>filtered_report.items</code> collided with Python's built-in <code>dict.items</code> method, raising <code>TypeError</code>. Fixed to <code>filtered_report["items"]</code> and verified.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Dynamic Test Design &amp; Results (Sections C &amp; D)</h2>
+  <p>Expected results were defined prior to execution. Pre-module tests (<code>TC-01..TC-05</code>) were run and saved before adding the Filtered Reporting module; after adding the module, the same tests were re-run for regression alongside <code>TC-06..TC-11</code>.</p>
+  <table>
+    <thead>
+      <tr><th>Test ID</th><th>Req ID</th><th>Type</th><th>Precondition &amp; Test Data</th><th>Expected Result</th><th>Actual Result</th><th>Status</th><th>Evidence / Jira</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-01</td><td>FR-07</td><td>Regression / Normal</td><td>Seed DB; <code>technician_id=1</code></td><td>Returns requests {2, 3, 4}; excludes closed #6</td><td>Returned {2, 3, 4}</td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-02</td><td>FR-08</td><td>Regression / Normal</td><td>Seed DB; pending quotes</td><td>Returns quote IDs [1, 2]</td><td>Returned [1, 2]</td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-03</td><td>FR-04</td><td>Regression / Negative</td><td>Request #3 has <code>PENDING_APPROVAL</code> quote</td><td>DB trigger raises <code>FR-04 violation</code></td><td>Raised <code>FR-04 violation</code></td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-04</td><td>FR-05</td><td>Regression / Normal</td><td>Quote #1 (<code>PENDING_APPROVAL</code>) &rarr; <code>REJECTED</code></td><td>Request #3 becomes <code>CLOSED_REJECTED</code></td><td>Status = <code>CLOSED_REJECTED</code></td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-05</td><td>FR-03, NFR-01</td><td>Regression / Boundary</td><td>Request #1 assigned; <code>estimated_cost = -10.0</code></td><td><code>CHECK</code> constraint raises <code>IntegrityError</code></td><td>Raised <code>IntegrityError</code></td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-06</td><td>FR-09</td><td>New Module / Normal</td><td><code>status='QUOTED'</code>, <code>priority='HIGH'</code></td><td><code>count = 1</code>, <code>request_id = 5</code></td><td><code>count = 1</code>, <code>request_id = 5</code></td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-07</td><td>FR-10</td><td>New Module / Boundary</td><td><code>status='DELIVERED'</code>, <code>priority='URGENT'</code></td><td><code>items = []</code>, <code>count = 0</code></td><td><code>items = []</code>, <code>count = 0</code></td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-08</td><td>FR-09</td><td>New Module / Boundary</td><td><code>date_from = date_to = '2026-12-07'</code> (same-day inclusive)</td><td><code>count = 2</code>, IDs {2, 5}</td><td><code>count = 2</code>, IDs {2, 5}</td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-09</td><td>FR-10</td><td>New Module / Negative</td><td><code>status='INVALID_STATE'</code> and <code>date_from &gt; date_to</code></td><td>Raises <code>ValueError</code></td><td>Raised <code>ValueError</code></td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-10</td><td>FR-01..06</td><td>Integration (E2E)</td><td>Create req #9 &rarr; assign &rarr; quote &rarr; approve &rarr; repair &rarr; deliver</td><td>Filtered report <code>DELIVERED+URGENT</code> returns req #9</td><td>HTTP 200, <code>count = 1</code>, req #9</td><td class="pass">PASS</td><td><code>post_module_tests.txt</code></td></tr>
+      <tr><td>TC-11</td><td>FR-09, FR-10</td><td>New Module / UI</td><td><code>GET /?filter_status=QUOTED&amp;filter_priority=MEDIUM</code> and 0-match</td><td>HTML shows <code>Matching Records: 1</code> and <code>0</code></td><td>Initial: FAIL (<code>TypeError</code>); Retest: PASS</td><td class="pass">PASS</td><td><code>tc11_bug_before.txt</code> / <code>TSTS-46</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Execution Evidence (Pre-Module &amp; Post-Module Regression)</h3>
+  <pre>Pre-Module (docs/evidence/pre_module_tests.txt):
+  5 passed in 0.10s (test_tc01 .. test_tc05)
+
+Post-Module Initial Run (docs/evidence/tc11_bug_before.txt):
+  10 passed, 1 failed (test_tc11_web_ui_filtered_report_zero_and_match -> TypeError at index.html:182)
+
+Post-Fix Regression &amp; Full Run (docs/evidence/post_module_tests.txt):
+  11 passed in 0.25s (test_tc01 .. test_tc11)</pre>
+
+  <h2>4. Defect Management &amp; Retest (Section E)</h2>
+  <ul>
+    <li><strong>Jira Bug ID:</strong> <code>TSTS-46</code> (<code>BUG-01: Jinja2 dict.items collision crashes filtered report UI (TC-11)</code>), Severity: <strong>High</strong>.</li>
+    <li><strong>Before Fix:</strong> <code>GET /?filter_status=QUOTED&amp;filter_priority=MEDIUM</code> failed with <code>TypeError: 'builtin_function_or_method' object is not iterable</code> (<code>1 failed, 10 passed</code>).</li>
+    <li><strong>Fix &amp; Retest:</strong> Replaced <code>filtered_report.items</code> with <code>filtered_report["items"]</code> in <code>app/templates/index.html</code>, re-ran full suite (<code>11 passed in 0.25s</code>), and transitioned <code>TSTS-46</code> to <em>Tamam (Done)</em>.</li>
+  </ul>
+
+  <h2>5. Conclusion &amp; LLM Usage Summary (Section F)</h2>
+  <ul>
+    <li><strong>Test Summary:</strong> 11 automated test cases executed — <strong>11 PASS, 0 FAIL, 0 BLOCKED</strong> after fixing <code>BUG-01</code>. Covered requirements: <code>FR-01..FR-10</code>, <code>NFR-01</code>, <code>NFR-03</code>.</li>
+    <li><strong>Scope &amp; Remaining Risks:</strong> Concurrent multi-user locking and 10,000-row load benchmarking (<code>NFR-02</code>) were not load-tested in this single-user local run. Software is verified within the tested scope, not claimed bug-free.</li>
+    <li><strong>LLM Usage &amp; Verification:</strong> Used Antigravity to scaffold Flask routes, HTML UI, and pytest cases; personally verified all outputs by running pre/post regression tests via <code>pytest</code>, catching and logging real defect <code>TSTS-46</code>, and verifying Jira items via <code>twg</code>.</li>
+  </ul>
+</body>
+</html>

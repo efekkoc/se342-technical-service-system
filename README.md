@@ -1,9 +1,10 @@
-# SE 342 — Technical Service & Repair Tracking System (Midterm)
+# SE 342 — Technical Service & Repair Tracking System (Midterm + Final)
 
 - **Student:** Turgut Efekan Koç (Student ID: `220706050`)
 - **Team:** Individual
 - **Jira Project:** https://efekoc12345.atlassian.net/jira/software/projects/TSTS/summary
-- **Database:** SQLite 3
+- **GitHub Repository:** https://github.com/efekkoc/se342-technical-service-midterm
+- **Database:** SQLite 3 (`technical_service.db`)
 
 ---
 
@@ -14,35 +15,37 @@ In `service_requests.status`, the following statuses are treated as **open reque
 Closed statuses:
 - `DELIVERED`, `CLOSED_REJECTED`
 
-*(In Query 1, which lists open service requests assigned to a selected technician, records in `ASSIGNED`, `QUOTED`, `IN_REPAIR`, and `REPAIR_COMPLETED` are returned.)*
-
 ---
 
-## SQL Execution Order
-
-To initialize a fresh SQLite database, load demo data, and execute the required queries:
+## Running the Working Application (Final)
 
 ```bash
+# 1. Create virtual environment and install dependencies
+python3 -m venv .venv
+source .venv/bin/activate
+pip install flask pytest
+
+# 2. (Optional) Reset database from schema.sql and seed.sql
 rm -f technical_service.db
 sqlite3 technical_service.db < sql/schema.sql
 sqlite3 technical_service.db < sql/seed.sql
-sqlite3 -header -column technical_service.db < sql/queries.sql
+
+# 3. Start the Flask web application (http://127.0.0.1:5050)
+PYTHONPATH=. python3 app/web.py
+```
+
+---
+
+## Running Automated Dynamic Tests (`pytest`)
+
+```bash
+PYTHONPATH=. .venv/bin/pytest -v tests/test_core.py tests/test_filtered_reporting.py
 ```
 
 ---
 
 ## Deliverables
-- [README.md](README.md)
-- [docs/01-requirements.md](docs/01-requirements.md)
-- [docs/02-jira-plan.md](docs/02-jira-plan.md)
-- [docs/03-uml-diagrams.md](docs/03-uml-diagrams.md)
-- [docs/04-erd.md](docs/04-erd.md)
-- [sql/schema.sql](sql/schema.sql)
-- [sql/seed.sql](sql/seed.sql)
-- [sql/queries.sql](sql/queries.sql)
-- [sql/outputs.txt](sql/outputs.txt)
-- [docs/05-static-testing.md](docs/05-static-testing.md)
-- [docs/06-presentation.md](docs/06-presentation.md)
-- [docs/presentation.html](docs/presentation.html) *(5-slide presentation deck)*
-- [docs/presentation.pdf](docs/presentation.pdf) *(5-slide PDF export)*
-- [docs/presentation.pptx](docs/presentation.pptx) *(5-slide PowerPoint deck)*
+- `app/` — Working Flask + SQLite application (`db.py`, `services.py`, `web.py`, `templates/index.html`)
+- `tests/` — 11 automated tests (`test_core.py`, `test_filtered_reporting.py`)
+- `sql/` — `schema.sql`, `seed.sql`, `queries.sql`, `outputs.txt`
+- `docs/` — Requirements (`01-requirements.md`), Jira Plan (`02-jira-plan.md`), UML (`03-uml-diagrams.md`), ERD (`04-erd.md`), Static Testing (`05-static-testing.md`), Final Report (`Final_Report_TurgutEfekanKoc_220706050.pdf`), and test evidence logs (`docs/evidence/`)

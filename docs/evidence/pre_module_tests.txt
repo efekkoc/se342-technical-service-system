@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/efekoc/.gemini/antigravity/scratch/se342-teknik-servis-vize/.venv/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /Users/efekoc/.gemini/antigravity/scratch/se342-teknik-servis-vize
+collecting ... collected 5 items
+
+tests/test_core.py::test_tc01_open_requests_for_technician PASSED        [ 20%]
+tests/test_core.py::test_tc02_pending_quotes_list PASSED                 [ 40%]
+tests/test_core.py::test_tc03_prevent_repair_without_approved_quote PASSED [ 60%]
+tests/test_core.py::test_tc04_reject_quote_closes_request PASSED         [ 80%]
+tests/test_core.py::test_tc05_negative_quote_cost_rejected PASSED        [100%]
+
+============================== 5 passed in 0.10s ===============================

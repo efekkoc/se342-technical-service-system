@@ -25,6 +25,7 @@ flowchart LR
         UC7(["Deliver Device (FR-06)"])
         UC8(["List Assigned Open Requests (FR-07)"])
         UC9(["List Pending Quotes (FR-08)"])
+        UC10(["Filter Service Requests Report (FR-09, FR-10)"])
     end
 
     C --- UC1
@@ -34,6 +35,7 @@ flowchart LR
     SC --- UC2
     SC --- UC7
     SC --- UC9
+    SC --- UC10
 
     T --- UC3
     T --- UC6

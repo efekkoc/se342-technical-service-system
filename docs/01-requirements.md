@@ -18,6 +18,8 @@
 | **FR-06** | Complete Repair & Deliver | When the technician finishes an `IN_REPAIR` job, status becomes `REPAIR_COMPLETED`; when the clerk hands the device back, status becomes `DELIVERED`. | Transitioning to `DELIVERED` requires a non-null `delivered_at` timestamp. |
 | **FR-07** | List Open Requests by Technician | The system shall list all open requests (`ASSIGNED`, `QUOTED`, `IN_REPAIR`, `REPAIR_COMPLETED`) assigned to a selected technician. | Query returns only open requests belonging to the given `technician_id` with customer and device info. |
 | **FR-08** | List Pending Quotes | The system shall list all price quotes awaiting customer decision (`PENDING_APPROVAL`). | Query returns only `PENDING_APPROVAL` quotes with request, customer, device, technician, and cost details. |
+| **FR-09** | Multi-Criteria Filtered Reporting *(Final)* | The system shall filter service requests by at least two criteria simultaneously (`status`, `priority`, `technician_id`, `date_from`, `date_to`) and display both the matching list and total count. | Given valid filters, both the matching rows and exact `count` are returned in UI and `/api/reports/filter`. |
+| **FR-10** | Empty Filter Result & Validation *(Final)* | When no records match the selected filters, the system shall return an empty list and `count = 0`; invalid status, priority, or `date_from > date_to` must be rejected with a clear error. | Zero-match queries return `items = []`, `count = 0`; invalid inputs raise `ValueError` / HTTP 400. |
 
 ---
 
@@ -33,8 +35,8 @@
 
 ## 3. Scope and Assumptions
 
-**In Scope (Midterm):** Requirements analysis, Jira project plan, UML diagrams (Use Case, Sequence), relational ERD, runnable SQLite database (`schema.sql`, `seed.sql`, `queries.sql`), static testing report, and 5-slide presentation.  
-**Out of Scope (Final):** Web UI, backend API, dynamic test automation, billing/payment integration, and SMS/email notifications. Since this is an individual submission, the 2-person team `status_history` scope does not apply.
+**In Scope (Midterm + Final):** Requirements (`FR-01..FR-10`, `NFR-01..NFR-03`), Jira plan, UML diagrams, ERD, SQLite database, working Flask web application (`app/`), Filtered Reporting module, static code inspection, dynamic test suite (`pytest`), and final report.  
+**Out of Scope:** Billing/payment integration, SMS/email notifications, and multi-user authentication. Since this is an individual submission, the 2-person team `status_history` scope does not apply.
 
 **Assumptions:**
 1. Each service request belongs to one customer and one device; the same device can have multiple requests over time.
