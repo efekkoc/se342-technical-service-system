@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask, flash, jsonify, redirect, render_template, request, url_for
+from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 from app.db import DEFAULT_DB_PATH, get_connection
 from app import services
 
@@ -11,6 +11,29 @@ def create_app(db_path=None):
 
     def db():
         return get_connection(app.config["DB_PATH"])
+
+    @app.route("/login", methods=["GET", "POST"])
+    def login():
+        if request.method == "POST":
+            username = (request.form.get("username") or "").strip()
+            role = request.form.get("role", "ALL")
+            if not username:
+                flash("Username is required.", "err")
+                return redirect(url_for("login"))
+            if role not in ("ALL", "CUSTOMER", "CLERK", "TECHNICIAN"):
+                flash("Invalid role selected.", "err")
+                return redirect(url_for("login"))
+            session["user"] = username
+            session["role"] = role
+            flash(f"Signed in as {username} ({role}).", "ok")
+            return redirect(url_for("index"))
+        return render_template("login.html")
+
+    @app.post("/logout")
+    def logout():
+        session.clear()
+        flash("Signed out.", "ok")
+        return redirect(url_for("login"))
 
     @app.route("/")
     def index():
@@ -44,6 +67,8 @@ def create_app(db_path=None):
                 tech_open_requests=services.get_open_requests_by_technician(conn, tech_id),
                 pending_quotes=services.get_pending_quotes(conn),
                 selected_tech_id=tech_id,
+                current_user=session.get("user", "efekoc"),
+                current_role=session.get("role", "ALL"),
                 filtered_report=filtered_report,
                 all_statuses=services.ALL_STATUSES,
                 all_priorities=services.ALL_PRIORITIES,
