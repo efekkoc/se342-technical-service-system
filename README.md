@@ -39,13 +39,21 @@ PYTHONPATH=. python3 app/web.py
 ## Running Automated Dynamic Tests (`pytest`)
 
 ```bash
-PYTHONPATH=. .venv/bin/pytest -v tests/test_core.py tests/test_filtered_reporting.py
+PYTHONPATH=. .venv/bin/pytest -v tests/test_core.py tests/test_filtered_reporting.py tests/test_auth.py
 ```
+
+## Demo Login Accounts (RBAC)
+| Role | Username | Password | Allowed Actions |
+| :--- | :--- | :--- | :--- |
+| Admin (`ALL`) | `admin` | `admin123` | Full workflow access |
+| Service Clerk (`CLERK`) | `clerk` | `clerk123` | Open request, assign technician, deliver device |
+| Technician (`TECHNICIAN`) | `ahmet` / `zeynep` | `tech123` | Create quote, start repair, complete repair |
+| Customer (`CUSTOMER`) | `ayse` / `burak` | `cust123` | Open request, approve/reject quote |
 
 ---
 
 ## Deliverables
-- `app/` — Working Flask + SQLite application (`db.py`, `services.py`, `web.py`, `templates/index.html`)
-- `tests/` — 11 automated tests (`test_core.py`, `test_filtered_reporting.py`)
+- `app/` — Working Flask + SQLite application (`db.py`, `services.py`, `web.py`, `templates/login.html`, `templates/index.html`)
+- `tests/` — 13 automated tests (`test_core.py`, `test_filtered_reporting.py`, `test_auth.py`)
 - `sql/` — `schema.sql`, `seed.sql`, `queries.sql`, `outputs.txt`
 - `docs/` — Requirements (`01-requirements.md`), Jira Plan (`02-jira-plan.md`), UML (`03-uml-diagrams.md`), ERD (`04-erd.md`), Static Testing (`05-static-testing.md`), Final Report (`Final_Report_TurgutEfekanKoc_220706050.pdf`), and test evidence logs (`docs/evidence/`)
