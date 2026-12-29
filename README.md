@@ -3,8 +3,12 @@
 - **Student:** Turgut Efekan Koç (Student ID: `220706050`)
 - **Team:** Individual
 - **Jira Project:** https://efekoc12345.atlassian.net/jira/software/projects/TSTS/summary
-- **GitHub Repository:** https://github.com/efekkoc/se342-technical-service-midterm
+- **GitHub Repository:** https://github.com/efekkoc/se342-technical-service-system
 - **Database:** SQLite 3 (`technical_service.db`)
+
+### Repository Versions (Midterm vs Final)
+- **`main` branch (Final):** Working Flask + SQLite app (`app/`), Filtered Reporting (`FR-09`, `FR-10`), password-hashed RBAC login (`FR-11`), 13 automated tests (`tests/`), test evidence (`docs/evidence/`), and Final Report (`docs/Final_Report_TurgutEfekanKoc_220706050.pdf`).
+- **`v1.0-midterm` tag (Midterm):** Exact midterm snapshot — requirements (`FR-01..FR-08`, `NFR-01..NFR-03`), Jira plan, UML/ERD diagrams, SQLite scripts, static testing, and 5-slide presentation.
 
 ---
 
