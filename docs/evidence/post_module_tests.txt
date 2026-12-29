@@ -2,18 +2,20 @@
 platform darwin -- Python 3.13.2, pytest-9.2.0, pluggy-1.7.0 -- /Users/efekoc/.gemini/antigravity/scratch/se342-teknik-servis-vize/.venv/bin/python3.13
 cachedir: .pytest_cache
 rootdir: /Users/efekoc/.gemini/antigravity/scratch/se342-teknik-servis-vize
-collecting ... collected 11 items
+collecting ... collected 13 items
 
-tests/test_core.py::test_tc01_open_requests_for_technician PASSED        [  9%]
-tests/test_core.py::test_tc02_pending_quotes_list PASSED                 [ 18%]
-tests/test_core.py::test_tc03_prevent_repair_without_approved_quote PASSED [ 27%]
-tests/test_core.py::test_tc04_reject_quote_closes_request PASSED         [ 36%]
-tests/test_core.py::test_tc05_negative_quote_cost_rejected PASSED        [ 45%]
-tests/test_filtered_reporting.py::test_tc06_filter_two_criteria_normal PASSED [ 54%]
-tests/test_filtered_reporting.py::test_tc07_filter_zero_matches_empty_result PASSED [ 63%]
-tests/test_filtered_reporting.py::test_tc08_filter_same_day_date_boundary PASSED [ 72%]
-tests/test_filtered_reporting.py::test_tc09_filter_invalid_status_and_inverted_dates PASSED [ 81%]
-tests/test_filtered_reporting.py::test_tc10_end_to_end_workflow_integration PASSED [ 90%]
-tests/test_filtered_reporting.py::test_tc11_web_ui_filtered_report_zero_and_match PASSED [100%]
+tests/test_core.py::test_tc01_open_requests_for_technician PASSED        [  7%]
+tests/test_core.py::test_tc02_pending_quotes_list PASSED                 [ 15%]
+tests/test_core.py::test_tc03_prevent_repair_without_approved_quote PASSED [ 23%]
+tests/test_core.py::test_tc04_reject_quote_closes_request PASSED         [ 30%]
+tests/test_core.py::test_tc05_negative_quote_cost_rejected PASSED        [ 38%]
+tests/test_filtered_reporting.py::test_tc06_filter_two_criteria_normal PASSED [ 46%]
+tests/test_filtered_reporting.py::test_tc07_filter_zero_matches_empty_result PASSED [ 53%]
+tests/test_filtered_reporting.py::test_tc08_filter_same_day_date_boundary PASSED [ 61%]
+tests/test_filtered_reporting.py::test_tc09_filter_invalid_status_and_inverted_dates PASSED [ 69%]
+tests/test_filtered_reporting.py::test_tc10_end_to_end_workflow_integration PASSED [ 76%]
+tests/test_filtered_reporting.py::test_tc11_web_ui_filtered_report_zero_and_match PASSED [ 84%]
+tests/test_auth.py::test_tc12_invalid_login_rejected PASSED              [ 92%]
+tests/test_auth.py::test_tc13_customer_cannot_assign_technician PASSED   [100%]
 
-============================== 11 passed in 0.27s ==============================
+============================== 13 passed in 1.03s ==============================
