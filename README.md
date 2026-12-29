@@ -4,6 +4,7 @@
 - **Team:** Individual
 - **Jira Project:** https://efekoc12345.atlassian.net/jira/software/projects/TSTS/summary
 - **GitHub Repository:** https://github.com/efekkoc/se342-technical-service-system
+- **Demo Video (YouTube Unlisted, 2m 49s):** https://www.youtube.com/watch?v=BCrTkDZhoz4
 - **Database:** SQLite 3 (`technical_service.db`)
 
 ### Repository Versions (Midterm vs Final)
