@@ -445,7 +445,7 @@
           <span class="req-chip">FR-07</span>
         </div>
         <div class="card-body" style="border-bottom:1px solid var(--border-soft);padding-bottom:12px;">
-          <form class="inline-form" method="get" action="/">
+          <form class="inline-form" method="get" action="/#technician">
             <select name="tech_id">
               {% for t in technicians %}
                 <option value="{{ t.technician_id }}" {% if t.technician_id == selected_tech_id %}selected{% endif %}>{{ t.full_name }}</option>
@@ -498,7 +498,7 @@
         <span class="req-chip">FR-09 &bull; FR-10</span>
       </div>
       <div class="card-body" style="border-bottom:1px solid var(--border-soft);">
-        <form class="inline-form" method="get" action="/">
+        <form class="inline-form" method="get" action="/#filtered-report">
           <select name="filter_status">
             <option value="">All Statuses</option>
             {% for s in all_statuses %}
